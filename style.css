@@ -152,9 +152,50 @@ h1 {
   font-size: 11px;
 }
 
+.side-ad {
+  position: fixed;
+  top: 50%;
+  left: 22px;
+  z-index: 5;
+  display: block;
+  width: 190px;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.side-ad img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.side-ad:hover {
+  opacity: 0.88;
+  transform: translateY(-50%) scale(1.02);
+}
+
+@media (max-width: 1100px) {
+  .side-ad {
+    position: static;
+    width: min(190px, 42vw);
+    margin: 22px auto 0;
+    transform: none;
+  }
+
+  .side-ad:hover {
+    transform: scale(1.02);
+  }
+
+  .page {
+    padding-top: 30px;
+  }
+}
+
 @media (max-width: 600px) {
   .page {
-    padding: 48px 18px 30px;
+    padding: 30px 18px 30px;
   }
 
   h1 {
