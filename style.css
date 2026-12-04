@@ -37,10 +37,22 @@ h1 {
 }
 
 .card {
+  position: relative;
   padding: 20px;
   background: #111113;
-  border: 1px solid #222226;
+  border: 1px solid #1b1b1f;
   border-radius: 8px;
+}
+
+.card::before {
+  content: "";
+  display: block;
+  width: 42px;
+  height: 2px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: #8b7acb;
+  opacity: 0.7;
 }
 
 .message h3 {
@@ -69,11 +81,13 @@ h1 {
 .credits a {
   color: #c4b5fd;
   text-decoration: none;
+  transition: color 160ms ease, opacity 160ms ease;
 }
 
 .message a:hover,
 .credits a:hover {
   color: #fff;
+  opacity: 0.85;
   text-decoration: underline;
 }
 
@@ -103,6 +117,27 @@ h1 {
 
 .credits span {
   margin: 0 6px;
+}
+
+.last-updated {
+  margin-top: 8px;
+  color: #666;
+  font-size: 11px;
+}
+
+.back-to-top {
+  margin-top: 8px;
+  font-size: 11px;
+}
+
+.back-to-top a {
+  color: #777;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.back-to-top a:hover {
+  color: #c4b5fd;
 }
 
 .copyright {
