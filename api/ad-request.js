@@ -9,7 +9,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: "Method not allowed." });
   }
 
-  const webhook = process.env.DISCORD_AD_REQUEST_WEBHOOK;
+  const webhook = process.env.DISCORD_AD_REQUESTS_WEBHOOK;
   if (!webhook) {
     return res.status(503).json({ error: "Ad submissions are not configured yet." });
   }
