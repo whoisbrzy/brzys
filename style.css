@@ -119,6 +119,12 @@ h1 {
   margin: 0 6px;
 }
 
+.view-count {
+  margin-top: 10px;
+  color: #777;
+  font-size: 11px;
+}
+
 .last-updated {
   margin-top: 8px;
   color: #666;
