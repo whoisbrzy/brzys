@@ -20,7 +20,10 @@
 
 <body id="top">
 
-  <a class="side-ad" href="https://discord.gg/nuriversity" target="_blank" rel="noopener noreferrer" aria-label="Join Nuriversity — free banner course">
+  <a class="side-ad side-ad-left" href="https://discord.gg/nuriversity" target="_blank" rel="noopener noreferrer" aria-label="Join Nuriversity — free banner course">
+    <img src="https://cdn.erlc.news/Advertisements/Nuri-240x600.png" alt="Nuriversity banner advertisement">
+  </a>
+  <a class="side-ad side-ad-right" href="https://discord.gg/nuriversity" target="_blank" rel="noopener noreferrer" aria-label="Join Nuriversity — free banner course">
     <img src="https://cdn.erlc.news/Advertisements/Nuri-240x600.png" alt="Nuriversity banner advertisement">
   </a>
 
@@ -142,6 +145,74 @@
       <p class="back-to-top"><a href="#top">Back to top ↑</a></p>
       <p class="copyright">© <span id="year"></span> brzy</p>
     </footer>
+
+    <section class="ad-request card" aria-labelledby="ad-request-title">
+      <h3 id="ad-request-title">Request an advertisement</h3>
+      <p>Want your banner featured here? Send an image for review. Submissions are not automatically approved.</p>
+      <form id="ad-request-form">
+        <label for="ad-image">Banner image (PNG, JPG, GIF, or WebP; max 3 MB)</label>
+        <input id="ad-image" name="image" type="file" accept="image/png,image/jpeg,image/gif,image/webp" required>
+        <label for="ad-note">Additional information (optional)</label>
+        <textarea id="ad-note" name="note" rows="3" maxlength="1000" placeholder="Tell us what the advertisement is for."></textarea>
+        <div class="form-trap" aria-hidden="true">
+          <label for="ad-website">Leave this field empty</label>
+          <input id="ad-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" id="ad-submit">Send ad request</button>
+        <p id="ad-form-status" class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <script>
+      const adForm = document.getElementById("ad-request-form");
+      adForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const status = document.getElementById("ad-form-status");
+        const button = document.getElementById("ad-submit");
+        const file = document.getElementById("ad-image").files[0];
+        const note = document.getElementById("ad-note").value;
+        const website = document.getElementById("ad-website").value;
+
+        if (!file) return;
+        if (file.size > 3 * 1024 * 1024) {
+          status.textContent = "Please choose an image smaller than 3 MB.";
+          return;
+        }
+
+        button.disabled = true;
+        status.textContent = "Sending your request...";
+
+        try {
+          const base64 = await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result).split(",")[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+          });
+
+          const response = await fetch("/api/ad-request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              fileName: file.name,
+              mimeType: file.type,
+              fileBase64: base64,
+              note,
+              website
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || "Couldn't send your request.");
+
+          adForm.reset();
+          status.textContent = "Your ad request has been sent for review. Thank you!";
+        } catch (error) {
+          status.textContent = error.message || "Something went wrong. Please try again.";
+        } finally {
+          button.disabled = false;
+        }
+      });
+    </script>
 
   </main>
 
