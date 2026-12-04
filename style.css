@@ -83,6 +83,17 @@ h1 {
   font-weight: 500;
 }
 
+.section-divider {
+  height: 1px;
+  margin: 30px 0 22px;
+  border: 0;
+  background: #2a2a2e;
+}
+
+.message .thanks-heading {
+  margin: 0;
+}
+
 .credits {
   padding-top: 24px;
   text-align: center;
